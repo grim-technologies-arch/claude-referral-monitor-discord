@@ -63,6 +63,11 @@ export function passEmbed(passes, now = Date.now()) {
   };
 }
 
+// Alert messages ping the channel. test/notice/edit payloads keep mentions off via sendDiscord's default.
+export function alertPayload(passes, now = Date.now()) {
+  return { content: '@everyone', allowed_mentions: { parse: ['everyone'] }, ...passEmbed(passes, now) };
+}
+
 export function testEmbed(readable = [], unavailable = []) {
   const lines = [
     'Cloud monitor is running on GitHub Actions. Your PC can be switched off.',

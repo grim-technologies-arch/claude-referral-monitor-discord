@@ -20,7 +20,7 @@ Only links with source publication dates within the last 20 minutes qualify, bec
 
 ## Alert format
 
-Each alert is one Discord webhook message with an embed. Up to five passes go in one message. Every pass shows its source, age, the bare referral link (Discord autolinks it for one click), and a `Source` link. Webhook messages cannot carry buttons, so "mark used" is replaced by live redemption checks.
+Each alert is one Discord webhook message with `@everyone` in the content (mentions allowed for alerts only) plus an embed. Up to five passes go in one message. Every pass shows its source, age, the bare referral link (Discord autolinks it for one click), and a `Source` link. Webhook messages cannot carry buttons, so "mark used" is replaced by live redemption checks.
 
 ## Redemption checks
 

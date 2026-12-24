@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { editDiscord, sendDiscord, postWebhook } from './discord.mjs';
-import { MAX_CONTENT, MAX_DESCRIPTION, age, escapeMarkdown, passEmbed, safeLink, testEmbed } from './discord-ui.mjs';
+import { alertPayload, MAX_CONTENT, MAX_DESCRIPTION, age, escapeMarkdown, passEmbed, safeLink, testEmbed } from './discord-ui.mjs';
 
 const sample = index => ({
   hash: String(index).repeat(32),
@@ -62,6 +62,28 @@ test('sendDiscord refuses a missing webhook URL and surfaces HTTP failures', asy
   await assert.rejects(sendDiscord({ content: 'x' }, { request: async () => new Response(null, { status: 204 }) }), /DISCORD_WEBHOOK_URL is missing/);
   process.env.DISCORD_WEBHOOK_URL = previous || 'https://discord.com/api/webhooks/1/token';
   await assert.rejects(sendDiscord({ content: 'x' }, { request: async () => new Response('', { status: 500 }) }), /HTTP 500/);
+  if (previous === undefined) delete process.env.DISCORD_WEBHOOK_URL;
+  else process.env.DISCORD_WEBHOOK_URL = previous;
+});
+
+test('alert payload pings everyone and only alerts allow the mention', async () => {
+  const payload = alertPayload([sample(0)]);
+  assert.equal(payload.content, '@everyone');
+  assert.deepEqual(payload.allowed_mentions, { parse: ['everyone'] });
+  assert.equal(payload.embeds.length, 1);
+  assert.equal(testEmbed().allowed_mentions, undefined);
+  const previous = process.env.DISCORD_WEBHOOK_URL;
+  process.env.DISCORD_WEBHOOK_URL = 'https://discord.com/api/webhooks/1/token';
+  const seen = [];
+  const request = async (url, init) => {
+    seen.push(JSON.parse(init.body));
+    return new Response(JSON.stringify({ id: '1' }), { status: 200 });
+  };
+  await sendDiscord(alertPayload([sample(0)]), { request });
+  assert.equal(seen[0].content, '@everyone');
+  assert.deepEqual(seen[0].allowed_mentions, { parse: ['everyone'] });
+  await sendDiscord(testEmbed(), { request });
+  assert.deepEqual(seen[1].allowed_mentions, { parse: [] });
   if (previous === undefined) delete process.env.DISCORD_WEBHOOK_URL;
   else process.env.DISCORD_WEBHOOK_URL = previous;
 });

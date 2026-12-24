@@ -6,7 +6,7 @@ import { scanRedditSearch } from './reddit-search.mjs';
 import { createRedditFeeds } from './reddit-feeds.mjs';
 import { createBudgetedRequest } from './credit-budget.mjs';
 import { editDiscord, sendDiscord } from './discord.mjs';
-import { MAX_CONTENT, noticePayload, passEmbed, testEmbed } from './discord-ui.mjs';
+import { alertPayload, MAX_CONTENT, noticePayload, passEmbed, testEmbed } from './discord-ui.mjs';
 import { checkReferral, JINA_ENDPOINT, jinaHeaders } from './referral-check.mjs';
 
 try { process.loadEnvFile?.(fileURLToPath(new URL('./.env', import.meta.url))); } catch { /* .env is optional */ }
@@ -303,7 +303,7 @@ try {
     if (!live.length) { await saveState(); continue; }
     freshCount += live.length;
     const passes = live.map(([hash, pass]) => ({ ...pass, hash: hash.slice(0, 32) }));
-    const message = await sendDiscord(passEmbed(passes, sendTime));
+    const message = await sendDiscord(alertPayload(passes, sendTime));
     live.forEach(([hash]) => { state.seen[hash] = new Date().toISOString(); });
     if (message?.id) {
       state.messages[message.id] = {
