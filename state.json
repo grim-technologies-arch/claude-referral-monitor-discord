@@ -195,11 +195,7 @@
       "Reddit comments"
     ]
   },
-  "sourceBackoff": {
-    "Reddit public keyword search": "2026-12-24T18:05:19.181Z",
-    "Reddit comments": "2026-12-24T18:05:19.181Z",
-    "Reddit posts": "2026-12-24T18:05:19.181Z"
-  },
+  "sourceBackoff": {},
   "searchCredits": {
     "day": "2026-12-24",
     "spent": 24,
@@ -211,10 +207,7 @@
     "completedAt": "2026-12-24T17:35:19.181Z"
   },
   "lastScanAt": "2026-12-24T17:35:19.181Z",
-  "keywordSearchAt": {
-    "x": "2026-12-24T17:35:19.181Z",
-    "reddit": "2026-12-24T17:35:19.181Z"
-  },
+  "keywordSearchAt": {},
   "snapshotAt": "2026-12-24T17:00:38.000Z",
   "messages": {
     "1585712540376371383": {
