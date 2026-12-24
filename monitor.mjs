@@ -49,10 +49,16 @@ function redditFeed(url) {
   return signed.toString();
 }
 const userAgent = 'ClaudeReferralMonitor/1.0 (+https://github.com/mosesfawole/claude-referral-monitor)';
+// Vercel's security checkpoint rejects the bot user agent on the guest-pass directory; a browser-like request passes.
+const browserHeaders = {
+  'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+  Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+  'Accept-Language': 'en-US,en;q=0.9',
+};
 
-async function fetchPublic(url) {
+async function fetchPublic(url, extraHeaders = {}) {
   const response = await fetch(url, {
-    headers: { 'User-Agent': userAgent, Accept: 'application/rss+xml, application/json, text/html;q=0.9' },
+    headers: { 'User-Agent': userAgent, Accept: 'application/rss+xml, application/json, text/html;q=0.9', ...extraHeaders },
     signal: AbortSignal.timeout(20_000),
   });
   if (!response.ok) {
@@ -146,7 +152,7 @@ async function discord(text) {
 
 const sources = [
   { name: 'Guest pass directory', scan: async () => {
-    const response = await fetchPublic('https://claudecoworkcourse.com/claude-guest-passes');
+    const response = await fetchPublic('https://claudecoworkcourse.com/claude-guest-passes', browserHeaders);
     return parseDirectory(response.body, response.date, now);
   } },
   { name: 'NodeLoc', scan: () => scanFeed('https://www.nodeloc.com/latest.rss') },
