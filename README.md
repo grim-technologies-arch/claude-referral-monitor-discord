@@ -20,11 +20,25 @@ Only links with source publication dates within the last 20 minutes qualify, bec
 
 ## Alert format
 
-Each alert is one Discord webhook message with an embed. Up to five passes go in one message. Every pass shows its source, age, an `Open pass` link, and a `Source` link. Webhook messages cannot carry buttons, so "mark used" is handled by the scanner's persistent deduplication instead of a menu.
+Each alert is one Discord webhook message with an embed. Up to five passes go in one message. Every pass shows its source, age, the bare referral link (Discord autolinks it for one click), and a `Source` link. Webhook messages cannot carry buttons, so "mark used" is replaced by live redemption checks.
+
+## Redemption checks
+
+`claude.ai` sits behind Cloudflare, so the monitor reads `claude.ai/api/referral/code/<code>` through the r.jina.ai reader. A link already redeemed before posting is skipped and remembered, never announced. Delivered alerts are re-checked for an hour; a link redeemed after posting gets wrapped in Discord strikethrough (`~~link~~`) by editing the original message through the webhook. Failed checks are treated as unknown: the link is posted anyway or left alone.
+
+r.jina.ai allows 20 anonymous requests per minute per IP; GitHub Actions runners get fresh IPs per job, so a scan stays under it. Add an optional `JINA_API_KEY` secret for more headroom.
 
 ## Operation
 
-Create a webhook in the Discord channel you want alerts in (Channel settings → Integrations → Webhooks → New Webhook) or reuse an existing webhook URL, then store it as the `DISCORD_WEBHOOK_URL` repository secret. Add `WEIR_API_KEY` for X/Reddit keyword search, and optionally `REDDIT_FEED_TOKEN` plus `REDDIT_USERNAME`.
+Create a webhook in the Discord channel you want alerts in (Channel settings → Integrations → Webhooks → New Webhook) or reuse an existing webhook URL, then store it as the `DISCORD_WEBHOOK_URL` repository secret.
+
+Keys and secrets:
+
+- `DISCORD_WEBHOOK_URL` — required. Where alerts go.
+- `WEIR_API_KEY` — X public keyword search. The free tier has 2,000 credits/month and can be briefly rate-limited with Retry-After; the monitor backs off and retries.
+- `REDDIT_FEED_TOKEN` + `REDDIT_USERNAME` — Reddit posts, comments, and Reddit search RSS (from reddit.com/prefs/feeds while logged in). Without them Reddit blocks cloud runners; Weir's Reddit search is currently refused by Reddit.
+- `JINA_API_KEY` — optional, only for higher reader rate limits.
+- The guest pass directory, NodeLoc, and Hacker News need no keys. Linux.do falls back to r.jina.ai when Cloudflare rejects the runner IP.
 
 Open Actions → Claude referral monitor → Run workflow for an immediate scan. Enable the test-delivery input for a Discord connectivity test. Disable the workflow from its Actions menu to stop monitoring, or set `"paused": true` in `state.json`.
 

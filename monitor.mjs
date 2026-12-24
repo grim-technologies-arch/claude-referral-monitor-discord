@@ -5,14 +5,16 @@ import { scanXSearch } from './x-search.mjs';
 import { scanRedditSearch } from './reddit-search.mjs';
 import { createRedditFeeds } from './reddit-feeds.mjs';
 import { createBudgetedRequest } from './credit-budget.mjs';
-import { sendDiscord } from './discord.mjs';
+import { editDiscord, sendDiscord } from './discord.mjs';
 import { MAX_CONTENT, noticePayload, passEmbed, testEmbed } from './discord-ui.mjs';
+import { checkReferral, JINA_ENDPOINT, jinaHeaders } from './referral-check.mjs';
 
 try { process.loadEnvFile?.(fileURLToPath(new URL('./.env', import.meta.url))); } catch { /* .env is optional */ }
 
 const statePath = new URL('./state.json', import.meta.url);
 const state = JSON.parse(await readFile(statePath, 'utf8'));
 state.sourceBackoff ??= {};
+state.messages ??= {};
 const now = Date.now();
 const today = new Date(now).toISOString().slice(0, 10);
 const dryRun = process.argv.includes('--dry-run');
@@ -73,9 +75,31 @@ async function fetchPublic(url, extraHeaders = {}) {
   return { body: await response.text(), date: Date.parse(response.headers.get('date')) || now };
 }
 
-async function scanFeed(url, headers = {}) {
-  const response = await fetchPublic(url, headers);
-  return parseFeed(response.body, now);
+async function fetchFeedViaJina(url) {
+  const response = await fetch(`${JINA_ENDPOINT}${url}`, {
+    headers: jinaHeaders({ 'X-Return-Format': 'html' }),
+    signal: AbortSignal.timeout(25_000),
+  });
+  if (!response.ok) {
+    const error = new Error(`Feed bridge returned HTTP ${response.status}`);
+    error.status = response.status;
+    throw error;
+  }
+  const outer = await response.json().catch(() => null);
+  const body = typeof outer?.data?.html === 'string' ? outer.data.html : null;
+  if (!body) throw new Error('Feed bridge returned no feed');
+  return body;
+}
+
+async function scanFeed(url, headers = {}, bridge = false) {
+  try {
+    const response = await fetchPublic(url, headers);
+    return parseFeed(response.body, now);
+  } catch (error) {
+    if (!bridge) throw error;
+    // Cloudflare blocks GitHub Actions for Linux.do; r.jina.ai reads the feed from its own IPs.
+    return parseFeed(await fetchFeedViaJina(url), now);
+  }
 }
 
 const scanCommunities = createRedditFeeds({ scanFeed });
@@ -102,6 +126,21 @@ async function scanRedditKeywords() {
     publicSearchQuotaLow ||= Boolean(error.freeQuotaExhausted);
     throw error;
   }
+}
+
+// Reddit search RSS works from cloud runners with the personal feed token, without Weir credits.
+// Weir's Reddit endpoint is used only when the token is absent or the RSS search fails.
+async function scanRedditSearchRss() {
+  const { REDDIT_FEED_TOKEN: feed, REDDIT_USERNAME: user } = process.env;
+  if (feed && user) {
+    try {
+      return await scanFeed(redditFeed('https://www.reddit.com/search.rss?q=claude.ai%2Freferral&sort=new&t=hour&limit=100'));
+    } catch (error) {
+      console.log(`  Reddit search RSS failed (${error.message})`);
+      if (!process.env.WEIR_API_KEY) throw error;
+    }
+  }
+  return scanRedditKeywords();
 }
 
 async function scanSource(source) {
@@ -150,16 +189,50 @@ async function discord(text) {
   return sendDiscord({ content: text.slice(0, MAX_CONTENT) });
 }
 
+const RECHECK_WINDOW_MS = 60 * 60_000;
+const MAX_RECHECKS_PER_SCAN = 8;
+
+// Re-checks recently delivered passes. A link claimed after posting gets struck through in its alert.
+async function refreshDelivered() {
+  if (dryRun || state.paused) return;
+  const pending = [];
+  for (const record of Object.values(state.messages)) {
+    if (Date.parse(record.sentAt) < now - RECHECK_WINDOW_MS) continue;
+    for (const pass of record.passes) {
+      if (!pass.claimed && pass.code) pending.push(pass);
+    }
+  }
+  const checks = await Promise.all(pending.slice(0, MAX_RECHECKS_PER_SCAN).map(pass => checkReferral(pass.code)));
+  checks.forEach((result, index) => {
+    if (!result.known || result.valid) return;
+    const pass = pending[index];
+    pass.claimed = true;
+    pass.claimedAt = new Date().toISOString();
+    console.log(`Redeemed after posting: ${pass.code}`);
+  });
+  for (const [id, record] of Object.entries(state.messages)) {
+    if (Date.parse(record.sentAt) < now - 24 * 60 * 60_000) { delete state.messages[id]; continue; }
+    if (!record.passes.some(pass => pass.claimed && !pass.struck)) continue;
+    try {
+      await editDiscord(id, passEmbed(record.passes, Date.now()));
+      for (const pass of record.passes) if (pass.claimed) pass.struck = true;
+      console.log(`Updated alert ${id}: struck through claimed link(s)`);
+    } catch (error) {
+      console.log(`Could not update alert ${id} (${error.message})`);
+    }
+  }
+}
+
 const sources = [
   { name: 'Guest pass directory', scan: async () => {
     const response = await fetchPublic('https://claudecoworkcourse.com/claude-guest-passes', browserHeaders);
     return parseDirectory(response.body, response.date, now);
   } },
   { name: 'NodeLoc', scan: () => scanFeed('https://www.nodeloc.com/latest.rss') },
-  { name: 'Linux.do', scan: () => scanFeed('https://linux.do/latest.rss', browserHeaders) },
+  { name: 'Linux.do', scan: () => scanFeed('https://linux.do/latest.rss', browserHeaders, true) },
   { name: 'Hacker News', scan: scanHackerNews },
   { name: 'X public keyword search', scan: scanXKeywords },
-  { name: 'Reddit public keyword search', scan: scanRedditKeywords },
+  { name: 'Reddit public keyword search', scan: scanRedditSearchRss },
   { name: 'Reddit posts', scan: () => scanCommunities(['ClaudeAI', 'ClaudeCode', 'claude', 'Claudeopus', 'Referrallinks'], name => redditFeed(`https://www.reddit.com/r/${name}/new/.rss?limit=100`)) },
   { name: 'Reddit comments', scan: () => scanCommunities(['ClaudeAI', 'ClaudeCode', 'claude', 'Claudeopus'], name => redditFeed(`https://www.reddit.com/r/${name}/comments/.rss?limit=100`)) },
 ];
@@ -201,6 +274,8 @@ try {
     throw new Error('All public sources are unavailable');
   }
 
+  await refreshDelivered();
+
   const fresh = state.paused ? [] : [...candidates]
     .filter(([hash]) => !state.seen[hash])
     .sort(([, a], [, b]) => b.published.localeCompare(a.published));
@@ -209,14 +284,36 @@ try {
     const sendTime = Date.now();
     const batch = fresh.slice(offset, offset + 5).filter(([, pass]) => isFresh(new Date(pass.published), sendTime));
     if (!batch.length) break;
-    freshCount += batch.length;
     if (dryRun) {
+      freshCount += batch.length;
       console.log(`Would send one alert containing ${batch.length} fresh passes`);
       continue;
     }
-    const passes = batch.map(([hash, pass]) => ({ ...pass, hash: hash.slice(0, 32) }));
-    await sendDiscord(passEmbed(passes, sendTime));
-    batch.forEach(([hash]) => { state.seen[hash] = new Date().toISOString(); });
+    // Check each link before alerting; links already redeemed are remembered and never posted.
+    const checks = await Promise.all(batch.map(([, pass]) => checkReferral(pass.code)));
+    const live = [];
+    batch.forEach(([hash, pass], index) => {
+      if (checks[index].known && !checks[index].valid) {
+        state.seen[hash] = new Date().toISOString();
+        console.log(`Skipped already-redeemed pass ${pass.code}`);
+      } else {
+        live.push([hash, pass]);
+      }
+    });
+    if (!live.length) { await saveState(); continue; }
+    freshCount += live.length;
+    const passes = live.map(([hash, pass]) => ({ ...pass, hash: hash.slice(0, 32) }));
+    const message = await sendDiscord(passEmbed(passes, sendTime));
+    live.forEach(([hash]) => { state.seen[hash] = new Date().toISOString(); });
+    if (message?.id) {
+      state.messages[message.id] = {
+        sentAt: new Date(sendTime).toISOString(),
+        passes: passes.map(pass => ({
+          hash: pass.hash, code: pass.code, url: pass.url, source: pass.source,
+          published: pass.published, claimed: false, struck: false,
+        })),
+      };
+    }
     await saveState();
   }
   if (nextXCheckpoint) state.xSearch = nextXCheckpoint;

@@ -6,12 +6,12 @@ export function webhookUrl() {
   return url;
 }
 
-export async function postWebhook(payload, { request = fetch, url = webhookUrl(), attempts = 3 } = {}) {
+export async function postWebhook(payload, { request = fetch, url = webhookUrl(), attempts = 3, method = 'POST' } = {}) {
   for (let attempt = 1; ; attempt += 1) {
     let response;
     try {
       response = await request(url, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        method, headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload), signal: AbortSignal.timeout(15_000),
       });
     } catch {
@@ -30,6 +30,18 @@ export async function postWebhook(payload, { request = fetch, url = webhookUrl()
   }
 }
 
-export function sendDiscord(payload, options = {}) {
-  return postWebhook({ allowed_mentions: { parse: [] }, ...payload }, options);
+function bareWebhook(url) {
+  return url.replace(/\?.*$/, '');
+}
+
+export async function sendDiscord(payload, options = {}) {
+  const base = options.url || webhookUrl();
+  // wait=true makes Discord return the created message so it can be edited later.
+  const url = base.includes('?') ? `${base}&wait=true` : `${base}?wait=true`;
+  return postWebhook({ allowed_mentions: { parse: [] }, ...payload }, { ...options, url });
+}
+
+export async function editDiscord(messageId, payload, options = {}) {
+  const base = bareWebhook(options.url || webhookUrl());
+  return postWebhook({ allowed_mentions: { parse: [] }, ...payload }, { ...options, url: `${base}/messages/${messageId}`, method: 'PATCH' });
 }

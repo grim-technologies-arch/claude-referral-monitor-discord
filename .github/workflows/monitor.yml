@@ -33,6 +33,7 @@ jobs:
           WEIR_API_KEY: ${{ secrets.WEIR_API_KEY }}
           REDDIT_FEED_TOKEN: ${{ secrets.REDDIT_FEED_TOKEN }}
           REDDIT_USERNAME: ${{ secrets.REDDIT_USERNAME }}
+          JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
         run: |
           if [ "${{ inputs.test_delivery }}" = "true" ]; then
             node monitor.mjs --test-delivery

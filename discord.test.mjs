@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { sendDiscord, postWebhook } from './discord.mjs';
+import { editDiscord, sendDiscord, postWebhook } from './discord.mjs';
 import { MAX_CONTENT, MAX_DESCRIPTION, age, escapeMarkdown, passEmbed, safeLink, testEmbed } from './discord-ui.mjs';
 
 const sample = index => ({
@@ -64,6 +64,33 @@ test('sendDiscord refuses a missing webhook URL and surfaces HTTP failures', asy
   await assert.rejects(sendDiscord({ content: 'x' }, { request: async () => new Response('', { status: 500 }) }), /HTTP 500/);
   if (previous === undefined) delete process.env.DISCORD_WEBHOOK_URL;
   else process.env.DISCORD_WEBHOOK_URL = previous;
+});
+
+test('sendDiscord asks for the created message and editDiscord patches it', async () => {
+  const previous = process.env.DISCORD_WEBHOOK_URL;
+  process.env.DISCORD_WEBHOOK_URL = 'https://discord.com/api/webhooks/1/token';
+  const seen = [];
+  const request = async (url, init) => {
+    seen.push({ url, method: init.method, body: JSON.parse(init.body) });
+    return new Response(JSON.stringify({ id: '999' }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+  };
+  const sent = await sendDiscord({ content: 'hi' }, { request });
+  assert.equal(sent.id, '999');
+  assert.equal(seen[0].url, 'https://discord.com/api/webhooks/1/token?wait=true');
+  await editDiscord('999', { content: 'edited' }, { request });
+  assert.equal(seen[1].url, 'https://discord.com/api/webhooks/1/token/messages/999');
+  assert.equal(seen[1].method, 'PATCH');
+  assert.deepEqual(seen[1].body.allowed_mentions, { parse: [] });
+  if (previous === undefined) delete process.env.DISCORD_WEBHOOK_URL;
+  else process.env.DISCORD_WEBHOOK_URL = previous;
+});
+
+test('claimed passes strike through the referral link and keep the source link', () => {
+  const pass = { ...sample(0), claimed: true };
+  const embed = passEmbed([pass]).embeds[0];
+  assert.match(embed.description, /~~https:\/\/claude\.ai\/referral\/passCode0~~ · \[Source\]/);
+  const live = passEmbed([sample(0)]).embeds[0];
+  assert.ok(!live.description.includes('~~'));
 });
 
 test('long content is bounded before the webhook sends it', () => {

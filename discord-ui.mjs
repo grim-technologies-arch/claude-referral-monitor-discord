@@ -42,7 +42,8 @@ function passLine(pass, index, total, now) {
   const open = safeLink(pass.url);
   const source = safeLink(pass.source);
   // Discord autolinks bare URLs, so show the referral link itself for one-click claiming.
-  if (open) links.push(open);
+  // A redeemed link is wrapped in Discord strikethrough so it reads as crossed out.
+  if (open) links.push(pass.claimed ? `~~${open}~~` : open);
   if (source) links.push(`[Source](${source})`);
   const label = total > 1 ? `**${index + 1}.** ` : '';
   const line = `${label}**${escapeMarkdown(sourceName(pass.source))}** · ${age(pass.published, now)}`;
