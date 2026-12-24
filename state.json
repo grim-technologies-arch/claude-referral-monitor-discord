@@ -208,10 +208,11 @@
   "xSearch": {
     "completedAt": "2026-12-24T17:23:55.904Z"
   },
-  "lastScanAt": "2026-12-24T17:23:55.904Z",
+  "lastScanAt": "2026-12-24T17:34:22.229Z",
   "keywordSearchAt": {
     "x": "2026-12-24T17:23:55.904Z",
     "reddit": "2026-12-24T17:23:55.904Z"
   },
-  "snapshotAt": "2026-12-24T17:00:38.000Z"
+  "snapshotAt": "2026-12-24T17:00:38.000Z",
+  "messages": {}
 }
