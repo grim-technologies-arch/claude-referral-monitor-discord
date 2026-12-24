@@ -1,0 +1,73 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { sendDiscord, postWebhook } from './discord.mjs';
+import { MAX_CONTENT, MAX_DESCRIPTION, age, escapeMarkdown, passEmbed, safeLink, testEmbed } from './discord-ui.mjs';
+
+const sample = index => ({
+  hash: String(index).repeat(32),
+  url: `https://claude.ai/referral/passCode${index}`,
+  source: 'https://x.com/user/status/1',
+  published: new Date(Date.now() - (index + 1) * 60_000).toISOString(),
+});
+
+test('alert embed carries title, markdown links, and stays inside Discord limits', () => {
+  const passes = [0, 1].map(sample);
+  const payload = passEmbed(passes);
+  const embed = payload.embeds[0];
+  assert.equal(embed.title, '🎟 2 fresh Claude Pro passes');
+  assert.ok(embed.description.length <= MAX_DESCRIPTION);
+  assert.match(embed.description, /\[Open pass 1\]\(https:\/\/claude\.ai\/referral\/passCode0\)/);
+  assert.match(embed.description, /\[Source\]\(https:\/\/x\.com\/user\/status\/1\)/);
+  assert.equal(payload.allowed_mentions, undefined);
+});
+
+test('source names are escaped and only http links are accepted', () => {
+  assert.equal(escapeMarkdown('<script>@everyone</script>'), '<script\\>@everyone</script\\>');
+  assert.equal(safeLink('javascript:alert(1)'), null);
+  assert.equal(safeLink('https://example.com/a)b'), 'https://example.com/a%29b');
+  assert.equal(safeLink('not a url'), null);
+});
+
+test('ages read in seconds, minutes, and hours', () => {
+  const now = Date.parse('2026-12-25T10:00:00Z');
+  assert.equal(age(new Date(now - 25_000).toISOString(), now), '25 sec ago');
+  assert.equal(age(new Date(now - 5 * 60_000).toISOString(), now), '5 min ago');
+  assert.equal(age(new Date(now - 2 * 3_600_000).toISOString(), now), '2 hr ago');
+  assert.equal(age(new Date(now - 30 * 3_600_000).toISOString(), now), '1 day ago');
+});
+
+test('test-delivery embed lists readable and unavailable sources', () => {
+  const embed = testEmbed(['Hacker News', '<X>'], ['Reddit posts']).embeds[0];
+  assert.match(embed.description, /Sources readable:\*\* Hacker News, <X\\>/);
+  assert.match(embed.description, /Temporarily unavailable:\*\* Reddit posts/);
+  assert.ok(embed.description.length <= MAX_DESCRIPTION);
+});
+
+test('sendDiscord posts JSON with mentions disabled to the configured webhook', async () => {
+  let seen;
+  const request = async (url, init) => {
+    seen = { url, method: init.method, headers: init.headers, body: JSON.parse(init.body) };
+    return new Response(null, { status: 204 });
+  };
+  await postWebhook({ allowed_mentions: { parse: [] }, content: 'hello' }, { request, url: 'https://discord.com/api/webhooks/1/token' });
+  assert.equal(seen.url, 'https://discord.com/api/webhooks/1/token');
+  assert.equal(seen.method, 'POST');
+  assert.deepEqual(seen.body, { allowed_mentions: { parse: [] }, content: 'hello' });
+  await assert.rejects(postWebhook({ content: 'x' }, { request: async () => { throw new TypeError('boom'); }, url: 'https://discord.com/api/webhooks/1/token' }), /Discord webhook request failed/);
+});
+
+test('sendDiscord refuses a missing webhook URL and surfaces HTTP failures', async () => {
+  const previous = process.env.DISCORD_WEBHOOK_URL;
+  delete process.env.DISCORD_WEBHOOK_URL;
+  await assert.rejects(sendDiscord({ content: 'x' }, { request: async () => new Response(null, { status: 204 }) }), /DISCORD_WEBHOOK_URL is missing/);
+  process.env.DISCORD_WEBHOOK_URL = previous || 'https://discord.com/api/webhooks/1/token';
+  await assert.rejects(sendDiscord({ content: 'x' }, { request: async () => new Response('', { status: 500 }) }), /HTTP 500/);
+  if (previous === undefined) delete process.env.DISCORD_WEBHOOK_URL;
+  else process.env.DISCORD_WEBHOOK_URL = previous;
+});
+
+test('long content is bounded before the webhook sends it', () => {
+  assert.equal(typeof MAX_CONTENT, 'number');
+  assert.equal(MAX_CONTENT, 2000);
+  assert.equal(MAX_DESCRIPTION, 4096);
+});

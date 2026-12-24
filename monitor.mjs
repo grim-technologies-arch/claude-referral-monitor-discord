@@ -1,12 +1,14 @@
 import { readFile, writeFile, rename } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 import { codeHash, extractPasses, isFresh, MAX_PASS_AGE_MS, parseDirectory, parseFeed } from './parsers.mjs';
 import { scanXSearch } from './x-search.mjs';
 import { scanRedditSearch } from './reddit-search.mjs';
 import { createRedditFeeds } from './reddit-feeds.mjs';
 import { createBudgetedRequest } from './credit-budget.mjs';
-import { defaultControls, readControls, publishSnapshot } from './bot-storage.mjs';
-import { sendTelegram } from './telegram.mjs';
-import { escapeHtml, passCard } from './bot-ui.mjs';
+import { sendDiscord } from './discord.mjs';
+import { MAX_CONTENT, noticePayload, passEmbed, testEmbed } from './discord-ui.mjs';
+
+try { process.loadEnvFile?.(fileURLToPath(new URL('./.env', import.meta.url))); } catch { /* .env is optional */ }
 
 const statePath = new URL('./state.json', import.meta.url);
 const state = JSON.parse(await readFile(statePath, 'utf8'));
@@ -15,17 +17,15 @@ const now = Date.now();
 const today = new Date(now).toISOString().slice(0, 10);
 const dryRun = process.argv.includes('--dry-run');
 const testDelivery = process.argv.includes('--test-delivery');
-const interactive = Boolean(process.env.BLOB_READ_WRITE_TOKEN);
-const controls = interactive ? await readControls() : defaultControls;
-if (controls.paused) {
-  console.log('Monitoring is paused from Telegram. No source requests made.');
+const intervalMinutes = Number(process.env.SCAN_INTERVAL_MINUTES) || 5;
+if (state.paused) {
+  console.log('Monitoring is paused in state.json. No source requests made.');
   process.exit(0);
 }
-if (!testDelivery && state.lastScanAt && now - Date.parse(state.lastScanAt) < (controls.intervalMinutes - 2) * 60_000) {
-  console.log(`Next scan is not due yet (${controls.intervalMinutes}-minute interval).`);
+if (!testDelivery && state.lastScanAt && now - Date.parse(state.lastScanAt) < (intervalMinutes - 2) * 60_000) {
+  console.log(`Next scan is not due yet (${intervalMinutes}-minute interval).`);
   process.exit(0);
 }
-const delivered = [];
 let nextXCheckpoint;
 let nextRedditCheckpoint;
 let publicSearchQuotaLow = false;
@@ -140,8 +140,8 @@ async function saveState() {
   await rename(temporary, statePath);
 }
 
-async function telegram(text) {
-  return sendTelegram(escapeHtml(text));
+async function discord(text) {
+  return sendDiscord({ content: text.slice(0, MAX_CONTENT) });
 }
 
 const sources = [
@@ -184,20 +184,19 @@ state.sources = { available: successful, unavailable: failed };
 
 try {
   if (publicSearchQuotaLow && !dryRun && state.quotaNoticeMonth !== today.slice(0, 7)) {
-    await telegram('Public search is nearing its free monthly credit limit. Some keyword searches are paused until credits reset. Other sources continue.');
+    await discord('Public search is nearing its free monthly credit limit. Some keyword searches are paused until credits reset. Other sources continue.');
     state.quotaNoticeMonth = today.slice(0, 7);
   }
   if (!successful.length) {
     if (!dryRun && state.outageAlertDay !== today) {
-      await telegram('Claude referral monitor could not read any public sources. Check the GitHub Actions run for details. The next scheduled run will retry.');
+      await discord('Claude referral monitor could not read any public sources. Check the GitHub Actions run for details. The next scheduled run will retry.');
       state.outageAlertDay = today;
     }
     throw new Error('All public sources are unavailable');
   }
 
-  const latestControls = interactive ? await readControls() : controls;
-  const fresh = latestControls.paused ? [] : [...candidates]
-    .filter(([hash]) => !state.seen[hash] && !latestControls.used.includes(hash.slice(0, 32)))
+  const fresh = state.paused ? [] : [...candidates]
+    .filter(([hash]) => !state.seen[hash])
     .sort(([, a], [, b]) => b.published.localeCompare(a.published));
   let freshCount = 0;
   for (let offset = 0; offset < fresh.length; offset += 5) {
@@ -210,30 +209,19 @@ try {
       continue;
     }
     const passes = batch.map(([hash, pass]) => ({ ...pass, hash: hash.slice(0, 32) }));
-    const card = passCard(passes, [], sendTime);
-    const message = await sendTelegram(card.text, { reply_markup: card.reply_markup });
-    batch.forEach(([hash], index) => {
-      state.seen[hash] = new Date().toISOString();
-      delivered.push({ ...passes[index], messageId: message.message_id, batchIndex: index });
-    });
+    await sendDiscord(passEmbed(passes, sendTime));
+    batch.forEach(([hash]) => { state.seen[hash] = new Date().toISOString(); });
     await saveState();
   }
-  if (!latestControls.paused && nextXCheckpoint) state.xSearch = nextXCheckpoint;
-  if (!latestControls.paused && nextRedditCheckpoint) state.redditSearch = nextRedditCheckpoint;
+  if (nextXCheckpoint) state.xSearch = nextXCheckpoint;
+  if (nextRedditCheckpoint) state.redditSearch = nextRedditCheckpoint;
 
   if (testDelivery && !dryRun) {
-    await telegram(`Cloud monitor is running on GitHub Actions. Your PC can be switched off.\n\nChecks are scheduled every 5 minutes, with possible GitHub scheduling delays. X and Reddit public searches use a daily free-credit budget.\n\nSources currently readable: ${successful.join(', ')}.${failed.length ? `\nTemporarily unavailable: ${failed.join(', ')}.` : ''}`);
-    console.log('Cloud Telegram test delivered successfully');
+    await sendDiscord(testEmbed(successful, failed));
+    console.log('Cloud Discord test delivered successfully');
   }
 
   console.log(`Scan complete: ${successful.length}/${sources.length} sources readable, ${freshCount} new links`);
 } finally {
   await saveState();
-  // The dashboard snapshot is refreshed every 30 minutes or on a find, to stay inside Vercel Blob's free quota.
-  const snapshotDue = !state.snapshotAt || now - Date.parse(state.snapshotAt) >= 28 * 60_000;
-  if (interactive && !dryRun && (delivered.length || snapshotDue)) {
-    await publishSnapshot(state, delivered);
-    state.snapshotAt = new Date(now).toISOString();
-    await saveState();
-  }
 }

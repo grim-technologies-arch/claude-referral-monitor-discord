@@ -2,23 +2,11 @@ name: Claude referral monitor
 
 on:
   schedule:
-    - cron: '7,37 * * * *'
+    - cron: '*/5 * * * *'
   workflow_dispatch:
     inputs:
       test_delivery:
-        description: Send a cloud connectivity test to Telegram
-        type: boolean
-        default: false
-      setup_bot:
-        description: Configure the Telegram menu and webhook
-        type: boolean
-        default: false
-      webhook_url:
-        description: Verified production Telegram webhook URL
-        type: string
-        default: ''
-      verify_bot:
-        description: Verify the first webhook setup and connect Telegram
+        description: Send a Discord connectivity test
         type: boolean
         default: false
 
@@ -41,23 +29,12 @@ jobs:
         run: npm test
       - name: Scan sources and deliver new passes
         env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           WEIR_API_KEY: ${{ secrets.WEIR_API_KEY }}
-          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
-          TEST_DELIVERY: ${{ inputs.test_delivery }}
-          SETUP_BOT: ${{ inputs.setup_bot }}
-          BOT_WEBHOOK_URL: ${{ inputs.webhook_url }}
-          VERIFY_BOT: ${{ inputs.verify_bot }}
-          TELEGRAM_WEBHOOK_SECRET: ${{ secrets.TELEGRAM_WEBHOOK_SECRET }}
           REDDIT_FEED_TOKEN: ${{ secrets.REDDIT_FEED_TOKEN }}
           REDDIT_USERNAME: ${{ secrets.REDDIT_USERNAME }}
         run: |
-          if [ "$VERIFY_BOT" = "true" ]; then
-            node verify-bot.mjs
-          elif [ "$SETUP_BOT" = "true" ]; then
-            node setup-bot.mjs
-          elif [ "$TEST_DELIVERY" = "true" ]; then
+          if [ "${{ inputs.test_delivery }}" = "true" ]; then
             node monitor.mjs --test-delivery
           else
             node monitor.mjs

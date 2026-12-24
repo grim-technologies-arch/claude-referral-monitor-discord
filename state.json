@@ -180,12 +180,12 @@
   "sources": {
     "available": [
       "NodeLoc",
-      "Hacker News",
-      "X public keyword search"
+      "Hacker News"
     ],
     "unavailable": [
       "Guest pass directory",
       "Linux.do",
+      "X public keyword search",
       "Reddit public keyword search",
       "Reddit posts",
       "Reddit comments"
@@ -208,9 +208,9 @@
   "xSearch": {
     "completedAt": "2026-12-24T17:00:38.000Z"
   },
-  "lastScanAt": "2026-12-24T17:10:26.152Z",
+  "lastScanAt": "2026-12-24T17:17:04.051Z",
   "keywordSearchAt": {
-    "x": "2026-12-24T17:00:38.000Z",
+    "x": "2026-12-24T17:17:04.051Z",
     "reddit": "2026-12-24T17:00:38.000Z"
   },
   "snapshotAt": "2026-12-24T17:00:38.000Z"
