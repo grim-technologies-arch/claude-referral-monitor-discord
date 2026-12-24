@@ -175,36 +175,70 @@
     "a72428a84cdd5e07f67342669f2fc6960e26f05a7d0bbf6a5f1bbe32d0aff6a0": "2026-12-24T15:20:44.581Z",
     "8cc1917d8a03c61c3292b59a09dc44752361dba0cfab027fd1a5fa3b8885296c": "2026-12-24T17:00:56.520Z",
     "300625201314ce3b8db76b28026106fc5487e57d49bec5437d98407ea344bb9c": "2026-12-24T17:00:56.520Z",
-    "9bb7523ccd7a6caf211c4d7acbcef8c7d9d73dfd89294c34b22e35838a2e0c90": "2026-12-24T17:24:04.774Z"
+    "9bb7523ccd7a6caf211c4d7acbcef8c7d9d73dfd89294c34b22e35838a2e0c90": "2026-12-24T17:24:04.774Z",
+    "3ee6125796fcac8fc2cc448504253eef10d684bfa04f289c620d3254dc112fba": "2026-12-24T17:35:30.581Z",
+    "1a99c9c93697ce8e030b58ff0252c91d828783dcdae31cec4041e76056141ab0": "2026-12-24T17:35:30.837Z",
+    "c457f3f4dd8623c74dd10a235b2f1945e49e30b3abd7e7198a47862215ddf8b0": "2026-12-24T17:35:30.837Z"
   },
   "lastCheckDay": "2026-12-24",
   "sources": {
     "available": [
       "Guest pass directory",
       "NodeLoc",
+      "Linux.do",
       "Hacker News",
       "X public keyword search"
     ],
     "unavailable": [
-      "Linux.do",
       "Reddit public keyword search",
       "Reddit posts",
       "Reddit comments"
     ]
   },
-  "sourceBackoff": {},
+  "sourceBackoff": {
+    "Reddit public keyword search": "2026-12-24T18:05:19.181Z",
+    "Reddit comments": "2026-12-24T18:05:19.181Z",
+    "Reddit posts": "2026-12-24T18:05:19.181Z"
+  },
   "searchCredits": {
     "day": "2026-12-24",
-    "spent": 19,
-    "freeRemaining": 1997,
+    "spent": 24,
+    "freeRemaining": 1992,
     "resetsAt": "2027-01-01T00:00:00.000Z",
     "dailyLimit": 252
   },
   "xSearch": {
-    "completedAt": "2026-12-24T17:23:55.904Z"
+    "completedAt": "2026-12-24T17:35:19.181Z"
   },
-  "lastScanAt": "2026-12-24T17:34:22.229Z",
-  "keywordSearchAt": {},
+  "lastScanAt": "2026-12-24T17:35:19.181Z",
+  "keywordSearchAt": {
+    "x": "2026-12-24T17:35:19.181Z",
+    "reddit": "2026-12-24T17:35:19.181Z"
+  },
   "snapshotAt": "2026-12-24T17:00:38.000Z",
-  "messages": {}
+  "messages": {
+    "1585712540376371383": {
+      "sentAt": "2026-12-24T17:35:26.037Z",
+      "passes": [
+        {
+          "hash": "1a99c9c93697ce8e030b58ff0252c91d",
+          "code": "GthnDtb7BQ",
+          "url": "https://claude.ai/referral/GthnDtb7BQ",
+          "source": "https://x.com/alihumxxa/status/2136152776971321572",
+          "published": "2026-12-24T17:31:24.000Z",
+          "claimed": false,
+          "struck": false
+        },
+        {
+          "hash": "c457f3f4dd8623c74dd10a235b2f1945",
+          "code": "CBVTv6l1XQ",
+          "url": "https://claude.ai/referral/CBVTv6l1XQ",
+          "source": "https://x.com/Takamaro_SFKIN/status/2136151815104413772",
+          "published": "2026-12-24T17:27:35.000Z",
+          "claimed": false,
+          "struck": false
+        }
+      ]
+    }
+  }
 }
