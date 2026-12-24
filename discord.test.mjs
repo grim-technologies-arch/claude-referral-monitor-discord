@@ -16,8 +16,8 @@ test('alert embed carries title, markdown links, and stays inside Discord limits
   const embed = payload.embeds[0];
   assert.equal(embed.title, '🎟 2 fresh Claude Pro passes');
   assert.ok(embed.description.length <= MAX_DESCRIPTION);
-  assert.match(embed.description, /\[Open pass 1\]\(https:\/\/claude\.ai\/referral\/passCode0\)/);
-  assert.match(embed.description, /\[Source\]\(https:\/\/x\.com\/user\/status\/1\)/);
+  assert.match(embed.description, /\nhttps:\/\/claude\.ai\/referral\/passCode0 · \[Source\]\(https:\/\/x\.com\/user\/status\/1\)/);
+  assert.ok(!embed.description.includes('[Open pass'));
   assert.equal(payload.allowed_mentions, undefined);
 });
 
