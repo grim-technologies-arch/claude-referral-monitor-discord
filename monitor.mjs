@@ -73,8 +73,8 @@ async function fetchPublic(url, extraHeaders = {}) {
   return { body: await response.text(), date: Date.parse(response.headers.get('date')) || now };
 }
 
-async function scanFeed(url) {
-  const response = await fetchPublic(url);
+async function scanFeed(url, headers = {}) {
+  const response = await fetchPublic(url, headers);
   return parseFeed(response.body, now);
 }
 
@@ -156,7 +156,7 @@ const sources = [
     return parseDirectory(response.body, response.date, now);
   } },
   { name: 'NodeLoc', scan: () => scanFeed('https://www.nodeloc.com/latest.rss') },
-  { name: 'Linux.do', scan: () => scanFeed('https://linux.do/latest.rss') },
+  { name: 'Linux.do', scan: () => scanFeed('https://linux.do/latest.rss', browserHeaders) },
   { name: 'Hacker News', scan: scanHackerNews },
   { name: 'X public keyword search', scan: scanXKeywords },
   { name: 'Reddit public keyword search', scan: scanRedditKeywords },
