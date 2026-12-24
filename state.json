@@ -172,18 +172,20 @@
     "3a2740e0be37f6259af1266fe65d65b2931cc9cae812f9a7d5bdd6049b5568b4": "2026-12-23T18:55:30.030Z",
     "098ce96f459e4a3298ef58450973264aa61d0e2142ff8b8cdfb31ffe24b88b12": "2026-12-24T10:35:35.378Z",
     "6b9d8622a11bc39cb8d995bcf61b9ea510b98055685e8d8e8aad8e498dc86c61": "2026-12-24T15:20:44.581Z",
-    "a72428a84cdd5e07f67342669f2fc6960e26f05a7d0bbf6a5f1bbe32d0aff6a0": "2026-12-24T15:20:44.581Z"
+    "a72428a84cdd5e07f67342669f2fc6960e26f05a7d0bbf6a5f1bbe32d0aff6a0": "2026-12-24T15:20:44.581Z",
+    "8cc1917d8a03c61c3292b59a09dc44752361dba0cfab027fd1a5fa3b8885296c": "2026-12-24T17:00:56.520Z",
+    "300625201314ce3b8db76b28026106fc5487e57d49bec5437d98407ea344bb9c": "2026-12-24T17:00:56.520Z"
   },
   "lastCheckDay": "2026-12-24",
   "sources": {
     "available": [
       "NodeLoc",
-      "Hacker News"
+      "Hacker News",
+      "X public keyword search"
     ],
     "unavailable": [
       "Guest pass directory",
       "Linux.do",
-      "X public keyword search",
       "Reddit public keyword search",
       "Reddit posts",
       "Reddit comments"
@@ -191,26 +193,25 @@
   },
   "sourceBackoff": {
     "Linux.do": "2026-12-24T21:05:33.631Z",
-    "Reddit posts": "2026-12-24T16:55:45.385Z",
-    "Reddit comments": "2026-12-24T16:55:45.385Z",
-    "Reddit public keyword search": "2026-12-24T16:55:45.385Z",
-    "Guest pass directory": "2026-12-24T16:55:45.385Z",
-    "X public keyword search": "2026-12-24T16:55:45.385Z"
+    "Reddit posts": "2026-12-24T17:30:38.000Z",
+    "Reddit comments": "2026-12-24T17:30:38.000Z",
+    "Reddit public keyword search": "2026-12-24T17:30:38.000Z",
+    "Guest pass directory": "2026-12-24T17:30:38.000Z"
   },
   "searchCredits": {
     "day": "2026-12-24",
-    "spent": 12,
-    "freeRemaining": 4849,
+    "spent": 16,
+    "freeRemaining": 4845,
     "resetsAt": "2027-01-01T00:00:00.000Z",
     "dailyLimit": 607
   },
   "xSearch": {
-    "completedAt": "2026-12-24T15:35:23.344Z"
+    "completedAt": "2026-12-24T17:00:38.000Z"
   },
-  "lastScanAt": "2026-12-24T16:55:24.280Z",
+  "lastScanAt": "2026-12-24T17:00:38.000Z",
   "keywordSearchAt": {
-    "x": "2026-12-24T16:25:45.385Z",
-    "reddit": "2026-12-24T16:25:45.385Z"
+    "x": "2026-12-24T17:00:38.000Z",
+    "reddit": "2026-12-24T17:00:38.000Z"
   },
-  "snapshotAt": "2026-12-24T16:50:27.357Z"
+  "snapshotAt": "2026-12-24T17:00:38.000Z"
 }
