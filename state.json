@@ -192,12 +192,7 @@
       "Reddit comments"
     ]
   },
-  "sourceBackoff": {
-    "Linux.do": "2026-12-24T23:23:55.904Z",
-    "Reddit public keyword search": "2026-12-24T17:53:55.904Z",
-    "Reddit comments": "2026-12-24T17:53:55.904Z",
-    "Reddit posts": "2026-12-24T17:53:55.904Z"
-  },
+  "sourceBackoff": {},
   "searchCredits": {
     "day": "2026-12-24",
     "spent": 19,
@@ -209,10 +204,7 @@
     "completedAt": "2026-12-24T17:23:55.904Z"
   },
   "lastScanAt": "2026-12-24T17:34:22.229Z",
-  "keywordSearchAt": {
-    "x": "2026-12-24T17:23:55.904Z",
-    "reddit": "2026-12-24T17:23:55.904Z"
-  },
+  "keywordSearchAt": {},
   "snapshotAt": "2026-12-24T17:00:38.000Z",
   "messages": {}
 }
