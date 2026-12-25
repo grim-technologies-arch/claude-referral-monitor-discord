@@ -180,7 +180,8 @@
     "1a99c9c93697ce8e030b58ff0252c91d828783dcdae31cec4041e76056141ab0": "2026-12-24T17:35:30.837Z",
     "c457f3f4dd8623c74dd10a235b2f1945e49e30b3abd7e7198a47862215ddf8b0": "2026-12-24T17:35:30.837Z",
     "9e9972686eb0255b1fc6d621c0177906d93976d6e4d0a8f1a4dda328086628c1": "2026-12-25T09:29:41.744Z",
-    "7e6d40e848f1b1c4606a385be07d029644ccbb23b29ce4a2ddc0e05a99e9bc84": "2026-12-25T16:49:03.825Z"
+    "7e6d40e848f1b1c4606a385be07d029644ccbb23b29ce4a2ddc0e05a99e9bc84": "2026-12-25T16:49:03.825Z",
+    "24942e698642978968f1af6da3280e9c6b4424c216afe62951f4d95e13471c6b": "2026-12-25T21:44:41.794Z"
   },
   "lastCheckDay": "2026-12-25",
   "sources": {
@@ -198,49 +199,25 @@
     ]
   },
   "sourceBackoff": {
-    "Reddit public keyword search": "2026-12-25T17:18:45.278Z",
-    "Reddit comments": "2026-12-25T17:18:45.278Z",
-    "Reddit posts": "2026-12-25T17:18:45.278Z"
+    "Reddit public keyword search": "2026-12-25T22:14:24.216Z",
+    "Reddit comments": "2026-12-25T22:14:24.216Z",
+    "Reddit posts": "2026-12-25T22:14:24.216Z"
   },
   "searchCredits": {
     "day": "2026-12-25",
-    "spent": 5,
-    "freeRemaining": 1983,
+    "spent": 8,
+    "freeRemaining": 1980,
     "resetsAt": "2027-01-01T00:00:00.000Z",
     "dailyLimit": 284
   },
   "xSearch": {
-    "completedAt": "2026-12-25T16:48:45.278Z"
+    "completedAt": "2026-12-25T21:44:24.216Z"
   },
-  "lastScanAt": "2026-12-25T16:48:45.278Z",
+  "lastScanAt": "2026-12-25T21:44:24.216Z",
   "keywordSearchAt": {
-    "x": "2026-12-25T16:48:45.278Z",
-    "reddit": "2026-12-25T16:48:45.278Z"
+    "x": "2026-12-25T21:44:24.216Z",
+    "reddit": "2026-12-25T21:44:24.216Z"
   },
   "snapshotAt": "2026-12-24T17:00:38.000Z",
-  "messages": {
-    "1585712540376371383": {
-      "sentAt": "2026-12-24T17:35:26.037Z",
-      "passes": [
-        {
-          "hash": "1a99c9c93697ce8e030b58ff0252c91d",
-          "code": "GthnDtb7BQ",
-          "url": "https://claude.ai/referral/GthnDtb7BQ",
-          "source": "https://x.com/alihumxxa/status/2136152776971321572",
-          "published": "2026-12-24T17:31:24.000Z",
-          "claimed": false,
-          "struck": false
-        },
-        {
-          "hash": "c457f3f4dd8623c74dd10a235b2f1945",
-          "code": "CBVTv6l1XQ",
-          "url": "https://claude.ai/referral/CBVTv6l1XQ",
-          "source": "https://x.com/Takamaro_SFKIN/status/2136151815104413772",
-          "published": "2026-12-24T17:27:35.000Z",
-          "claimed": false,
-          "struck": false
-        }
-      ]
-    }
-  }
+  "messages": {}
 }
