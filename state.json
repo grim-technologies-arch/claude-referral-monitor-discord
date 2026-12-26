@@ -181,7 +181,11 @@
     "c457f3f4dd8623c74dd10a235b2f1945e49e30b3abd7e7198a47862215ddf8b0": "2026-12-24T17:35:30.837Z",
     "9e9972686eb0255b1fc6d621c0177906d93976d6e4d0a8f1a4dda328086628c1": "2026-12-25T09:29:41.744Z",
     "7e6d40e848f1b1c4606a385be07d029644ccbb23b29ce4a2ddc0e05a99e9bc84": "2026-12-25T16:49:03.825Z",
-    "24942e698642978968f1af6da3280e9c6b4424c216afe62951f4d95e13471c6b": "2026-12-25T21:44:41.794Z"
+    "24942e698642978968f1af6da3280e9c6b4424c216afe62951f4d95e13471c6b": "2026-12-25T21:44:41.794Z",
+    "944c515cd22b118833cef7fb84e0dc5576494ac3eb95ffdb65b26baf7588907f": "2026-12-26T14:56:53.836Z",
+    "321e79b31e40de9e7afa37242f664b1fae42ad860ab49d0cc58bac948f3df72d": "2026-12-26T14:56:53.836Z",
+    "0a4ab69fb89c946a5df2bd7a5c4774341196d6f11022533c098067fdbbf62b54": "2026-12-26T14:56:53.836Z",
+    "db517b6a1e0ef664cf08510b6b13441a4b00e430552fe75837803413c70d3473": "2026-12-26T14:56:53.836Z"
   },
   "lastCheckDay": "2026-12-26",
   "sources": {
@@ -199,25 +203,67 @@
     ]
   },
   "sourceBackoff": {
-    "Reddit public keyword search": "2026-12-26T08:41:00.277Z",
-    "Reddit comments": "2026-12-26T08:41:00.277Z",
-    "Reddit posts": "2026-12-26T08:41:00.277Z"
+    "Reddit public keyword search": "2026-12-26T15:26:30.836Z",
+    "Reddit comments": "2026-12-26T15:26:30.836Z",
+    "Reddit posts": "2026-12-26T15:26:30.836Z"
   },
   "searchCredits": {
     "day": "2026-12-26",
-    "spent": 2,
-    "freeRemaining": 1978,
+    "spent": 7,
+    "freeRemaining": 1973,
     "resetsAt": "2027-01-01T00:00:00.000Z",
     "dailyLimit": 330
   },
   "xSearch": {
-    "completedAt": "2026-12-26T08:11:00.277Z"
+    "completedAt": "2026-12-26T14:56:30.836Z"
   },
-  "lastScanAt": "2026-12-26T08:11:00.277Z",
+  "lastScanAt": "2026-12-26T14:56:30.836Z",
   "keywordSearchAt": {
-    "x": "2026-12-26T08:11:00.277Z",
-    "reddit": "2026-12-26T08:11:00.277Z"
+    "x": "2026-12-26T14:56:30.836Z",
+    "reddit": "2026-12-26T14:56:30.836Z"
   },
   "snapshotAt": "2026-12-24T17:00:38.000Z",
-  "messages": {}
+  "messages": {
+    "1586397398199046326": {
+      "sentAt": "2026-12-26T14:56:48.387Z",
+      "passes": [
+        {
+          "hash": "944c515cd22b118833cef7fb84e0dc55",
+          "code": "W4HBfZiRzw",
+          "url": "https://claude.ai/referral/W4HBfZiRzw",
+          "source": "https://x.com/AckKerem/status/2136838381472547231",
+          "published": "2026-12-26T14:55:45.000Z",
+          "claimed": false,
+          "struck": false
+        },
+        {
+          "hash": "321e79b31e40de9e7afa37242f664b1f",
+          "code": "H1r0X1CBXg",
+          "url": "https://claude.ai/referral/H1r0X1CBXg",
+          "source": "https://claudecoworkcourse.com/claude-guest-passes",
+          "published": "2026-12-26T14:52:58.000Z",
+          "claimed": false,
+          "struck": false
+        },
+        {
+          "hash": "0a4ab69fb89c946a5df2bd7a5c477434",
+          "code": "0JyEbNKN6Q",
+          "url": "https://claude.ai/referral/0JyEbNKN6Q",
+          "source": "https://x.com/mainoracle10/status/2136837680113631521",
+          "published": "2026-12-26T14:52:58.000Z",
+          "claimed": false,
+          "struck": false
+        },
+        {
+          "hash": "db517b6a1e0ef664cf08510b6b13441a",
+          "code": "5ZUVKBgupQ",
+          "url": "https://claude.ai/referral/5ZUVKBgupQ",
+          "source": "https://x.com/Murali_Selvaraj/status/2136835983471731075",
+          "published": "2026-12-26T14:46:13.000Z",
+          "claimed": false,
+          "struck": false
+        }
+      ]
+    }
+  }
 }
