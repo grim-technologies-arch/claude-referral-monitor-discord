@@ -203,10 +203,10 @@
     ]
   },
   "sourceBackoff": {
-    "Reddit public keyword search": "2026-12-27T09:50:36.804Z",
-    "Reddit comments": "2026-12-27T09:50:36.804Z",
-    "Reddit posts": "2026-12-27T09:50:36.804Z",
-    "X public keyword search": "2026-12-27T09:50:36.804Z"
+    "Reddit public keyword search": "2026-12-27T16:57:40.632Z",
+    "Reddit comments": "2026-12-27T16:57:40.632Z",
+    "Reddit posts": "2026-12-27T16:57:40.632Z",
+    "X public keyword search": "2026-12-27T16:57:40.632Z"
   },
   "searchCredits": {
     "day": "2026-12-27",
@@ -218,53 +218,11 @@
   "xSearch": {
     "completedAt": "2026-12-26T14:56:30.836Z"
   },
-  "lastScanAt": "2026-12-27T09:20:36.804Z",
+  "lastScanAt": "2026-12-27T16:27:40.632Z",
   "keywordSearchAt": {
-    "x": "2026-12-27T09:20:36.804Z",
-    "reddit": "2026-12-27T09:20:36.804Z"
+    "x": "2026-12-27T16:27:40.632Z",
+    "reddit": "2026-12-27T16:27:40.632Z"
   },
   "snapshotAt": "2026-12-24T17:00:38.000Z",
-  "messages": {
-    "1586397398199046326": {
-      "sentAt": "2026-12-26T14:56:48.387Z",
-      "passes": [
-        {
-          "hash": "944c515cd22b118833cef7fb84e0dc55",
-          "code": "W4HBfZiRzw",
-          "url": "https://claude.ai/referral/W4HBfZiRzw",
-          "source": "https://x.com/AckKerem/status/2136838381472547231",
-          "published": "2026-12-26T14:55:45.000Z",
-          "claimed": false,
-          "struck": false
-        },
-        {
-          "hash": "321e79b31e40de9e7afa37242f664b1f",
-          "code": "H1r0X1CBXg",
-          "url": "https://claude.ai/referral/H1r0X1CBXg",
-          "source": "https://claudecoworkcourse.com/claude-guest-passes",
-          "published": "2026-12-26T14:52:58.000Z",
-          "claimed": false,
-          "struck": false
-        },
-        {
-          "hash": "0a4ab69fb89c946a5df2bd7a5c477434",
-          "code": "0JyEbNKN6Q",
-          "url": "https://claude.ai/referral/0JyEbNKN6Q",
-          "source": "https://x.com/mainoracle10/status/2136837680113631521",
-          "published": "2026-12-26T14:52:58.000Z",
-          "claimed": false,
-          "struck": false
-        },
-        {
-          "hash": "db517b6a1e0ef664cf08510b6b13441a",
-          "code": "5ZUVKBgupQ",
-          "url": "https://claude.ai/referral/5ZUVKBgupQ",
-          "source": "https://x.com/Murali_Selvaraj/status/2136835983471731075",
-          "published": "2026-12-26T14:46:13.000Z",
-          "claimed": false,
-          "struck": false
-        }
-      ]
-    }
-  }
+  "messages": {}
 }
