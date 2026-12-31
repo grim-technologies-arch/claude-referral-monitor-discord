@@ -189,7 +189,8 @@
     "962710dae96caba9dc6aa52dc0d5b8bb91205fe852c4ef3796f42ba208034d87": "2026-12-28T00:53:55.079Z",
     "d44cfb89a6468fb07c0a35424e8000a1505b4ff64d695169e1904ced84810ab0": "2026-12-29T17:30:11.097Z",
     "720ef1af86d0ff858cbece368a81efa6143f9e6beba5cf331f49c075b9b937bb": "2026-12-29T22:49:55.569Z",
-    "7e6939fdb2aa988ae1642b486a70bd0b247029b1660e92065261bf681cf630a7": "2026-12-31T04:32:30.708Z"
+    "7e6939fdb2aa988ae1642b486a70bd0b247029b1660e92065261bf681cf630a7": "2026-12-31T04:32:30.708Z",
+    "185cf0584592d28fe8b9c4ddebfef7b47500c61cd9c019ed454c2ddf446ff0af": "2026-12-31T12:42:16.918Z"
   },
   "lastCheckDay": "2026-12-31",
   "sources": {
@@ -208,24 +209,24 @@
   },
   "sourceBackoff": {
     "Reddit public keyword search": "2026-12-31T00:19:51.208Z",
-    "Reddit comments": "2026-12-31T05:02:12.378Z",
-    "Reddit posts": "2026-12-31T05:02:12.378Z",
-    "Guest pass directory": "2026-12-31T05:02:12.378Z"
+    "Reddit comments": "2026-12-31T13:11:54.648Z",
+    "Reddit posts": "2026-12-31T13:11:54.648Z",
+    "Guest pass directory": "2026-12-31T13:11:54.648Z"
   },
   "searchCredits": {
     "day": "2026-12-31",
-    "spent": 4,
-    "freeRemaining": 1963,
+    "spent": 7,
+    "freeRemaining": 1960,
     "resetsAt": "2027-01-01T00:00:00.000Z",
     "dailyLimit": 1967
   },
   "xSearch": {
-    "completedAt": "2026-12-31T04:32:12.378Z"
+    "completedAt": "2026-12-31T12:41:54.648Z"
   },
-  "lastScanAt": "2026-12-31T04:32:12.378Z",
+  "lastScanAt": "2026-12-31T12:41:54.648Z",
   "keywordSearchAt": {
-    "x": "2026-12-31T04:32:12.378Z",
-    "reddit": "2026-12-31T04:32:12.378Z"
+    "x": "2026-12-31T12:41:54.648Z",
+    "reddit": "2026-12-31T12:41:54.648Z"
   },
   "snapshotAt": "2026-12-24T17:00:38.000Z",
   "messages": {
@@ -238,6 +239,20 @@
           "url": "https://claude.ai/referral/-sXd7TVZ0A",
           "source": "https://x.com/nSakib__/status/2138489310332813779",
           "published": "2026-12-31T04:15:57.000Z",
+          "claimed": false,
+          "struck": false
+        }
+      ]
+    },
+    "1588175461039480943": {
+      "sentAt": "2026-12-31T12:42:12.179Z",
+      "passes": [
+        {
+          "hash": "185cf0584592d28fe8b9c4ddebfef7b4",
+          "code": "SxhMYZ65XA",
+          "url": "https://claude.ai/referral/SxhMYZ65XA",
+          "source": "https://x.com/banochkincom/status/2138614561582288949",
+          "published": "2026-12-31T12:33:39.000Z",
           "claimed": false,
           "struck": false
         }
