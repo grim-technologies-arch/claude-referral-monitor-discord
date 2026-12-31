@@ -188,18 +188,19 @@
     "db517b6a1e0ef664cf08510b6b13441a4b00e430552fe75837803413c70d3473": "2026-12-26T14:56:53.836Z",
     "962710dae96caba9dc6aa52dc0d5b8bb91205fe852c4ef3796f42ba208034d87": "2026-12-28T00:53:55.079Z",
     "d44cfb89a6468fb07c0a35424e8000a1505b4ff64d695169e1904ced84810ab0": "2026-12-29T17:30:11.097Z",
-    "720ef1af86d0ff858cbece368a81efa6143f9e6beba5cf331f49c075b9b937bb": "2026-12-29T22:49:55.569Z"
+    "720ef1af86d0ff858cbece368a81efa6143f9e6beba5cf331f49c075b9b937bb": "2026-12-29T22:49:55.569Z",
+    "7e6939fdb2aa988ae1642b486a70bd0b247029b1660e92065261bf681cf630a7": "2026-12-31T04:32:30.708Z"
   },
-  "lastCheckDay": "2026-12-30",
+  "lastCheckDay": "2026-12-31",
   "sources": {
     "available": [
       "NodeLoc",
-      "Linux.do",
-      "Hacker News"
+      "Hacker News",
+      "X public keyword search"
     ],
     "unavailable": [
       "Guest pass directory",
-      "X public keyword search",
+      "Linux.do",
       "Reddit public keyword search",
       "Reddit posts",
       "Reddit comments"
@@ -207,26 +208,40 @@
   },
   "sourceBackoff": {
     "Reddit public keyword search": "2026-12-31T00:19:51.208Z",
-    "Reddit comments": "2026-12-31T00:19:51.208Z",
-    "Reddit posts": "2026-12-31T00:19:51.208Z",
-    "Guest pass directory": "2026-12-31T00:19:51.208Z",
-    "X public keyword search": "2026-12-31T00:19:51.208Z"
+    "Reddit comments": "2026-12-31T05:02:12.378Z",
+    "Reddit posts": "2026-12-31T05:02:12.378Z",
+    "Guest pass directory": "2026-12-31T05:02:12.378Z"
   },
   "searchCredits": {
-    "day": "2026-12-30",
-    "spent": 0,
-    "freeRemaining": 1967,
+    "day": "2026-12-31",
+    "spent": 4,
+    "freeRemaining": 1963,
     "resetsAt": "2027-01-01T00:00:00.000Z",
-    "dailyLimit": 983
+    "dailyLimit": 1967
   },
   "xSearch": {
-    "completedAt": "2026-12-29T22:49:37.773Z"
+    "completedAt": "2026-12-31T04:32:12.378Z"
   },
-  "lastScanAt": "2026-12-30T23:49:51.208Z",
+  "lastScanAt": "2026-12-31T04:32:12.378Z",
   "keywordSearchAt": {
-    "x": "2026-12-30T23:49:51.208Z",
-    "reddit": "2026-12-30T23:49:51.208Z"
+    "x": "2026-12-31T04:32:12.378Z",
+    "reddit": "2026-12-31T04:32:12.378Z"
   },
   "snapshotAt": "2026-12-24T17:00:38.000Z",
-  "messages": {}
+  "messages": {
+    "1588052206077354066": {
+      "sentAt": "2026-12-31T04:32:30.230Z",
+      "passes": [
+        {
+          "hash": "7e6939fdb2aa988ae1642b486a70bd0b",
+          "code": "-sXd7TVZ0A",
+          "url": "https://claude.ai/referral/-sXd7TVZ0A",
+          "source": "https://x.com/nSakib__/status/2138489310332813779",
+          "published": "2026-12-31T04:15:57.000Z",
+          "claimed": false,
+          "struck": false
+        }
+      ]
+    }
+  }
 }
