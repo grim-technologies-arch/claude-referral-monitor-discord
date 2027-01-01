@@ -196,12 +196,12 @@
   "sources": {
     "available": [
       "NodeLoc",
-      "Hacker News"
+      "Hacker News",
+      "X public keyword search"
     ],
     "unavailable": [
       "Guest pass directory",
       "Linux.do",
-      "X public keyword search",
       "Reddit public keyword search",
       "Reddit posts",
       "Reddit comments"
@@ -209,42 +209,27 @@
   },
   "sourceBackoff": {
     "Reddit public keyword search": "2026-12-31T00:19:51.208Z",
-    "Reddit comments": "2027-01-01T01:58:37.741Z",
-    "Reddit posts": "2027-01-01T01:58:37.741Z",
-    "Guest pass directory": "2027-01-01T01:58:37.741Z",
-    "X public keyword search": "2027-01-01T01:58:37.741Z"
+    "Reddit comments": "2027-01-01T09:22:38.085Z",
+    "Reddit posts": "2027-01-01T09:22:38.085Z",
+    "Guest pass directory": "2027-01-01T09:22:38.085Z"
   },
   "searchCredits": {
     "day": "2027-01-01",
-    "spent": 0,
-    "freeRemaining": 2000,
+    "spent": 1,
+    "freeRemaining": 1999,
     "resetsAt": "2027-02-01T00:00:00.000Z",
     "dailyLimit": 64
   },
   "xSearch": {
-    "completedAt": "2026-12-31T12:41:54.648Z"
+    "completedAt": "2027-01-01T08:52:38.085Z"
   },
-  "lastScanAt": "2027-01-01T01:28:37.741Z",
+  "lastScanAt": "2027-01-01T08:52:38.085Z",
   "keywordSearchAt": {
-    "x": "2027-01-01T01:28:37.741Z",
-    "reddit": "2027-01-01T01:28:37.741Z"
+    "x": "2027-01-01T08:52:38.085Z",
+    "reddit": "2027-01-01T08:52:38.085Z"
   },
   "snapshotAt": "2026-12-24T17:00:38.000Z",
   "messages": {
-    "1588052206077354066": {
-      "sentAt": "2026-12-31T04:32:30.230Z",
-      "passes": [
-        {
-          "hash": "7e6939fdb2aa988ae1642b486a70bd0b",
-          "code": "-sXd7TVZ0A",
-          "url": "https://claude.ai/referral/-sXd7TVZ0A",
-          "source": "https://x.com/nSakib__/status/2138489310332813779",
-          "published": "2026-12-31T04:15:57.000Z",
-          "claimed": false,
-          "struck": false
-        }
-      ]
-    },
     "1588175461039480943": {
       "sentAt": "2026-12-31T12:42:12.179Z",
       "passes": [
