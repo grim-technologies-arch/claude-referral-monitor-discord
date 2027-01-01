@@ -190,7 +190,8 @@
     "d44cfb89a6468fb07c0a35424e8000a1505b4ff64d695169e1904ced84810ab0": "2026-12-29T17:30:11.097Z",
     "720ef1af86d0ff858cbece368a81efa6143f9e6beba5cf331f49c075b9b937bb": "2026-12-29T22:49:55.569Z",
     "7e6939fdb2aa988ae1642b486a70bd0b247029b1660e92065261bf681cf630a7": "2026-12-31T04:32:30.708Z",
-    "185cf0584592d28fe8b9c4ddebfef7b47500c61cd9c019ed454c2ddf446ff0af": "2026-12-31T12:42:16.918Z"
+    "185cf0584592d28fe8b9c4ddebfef7b47500c61cd9c019ed454c2ddf446ff0af": "2026-12-31T12:42:16.918Z",
+    "83183301878fc55bce8e60f744bcec3b0aaed2acadc02ad799578440af324825": "2027-01-01T17:08:58.473Z"
   },
   "lastCheckDay": "2027-01-01",
   "sources": {
@@ -209,40 +210,25 @@
   },
   "sourceBackoff": {
     "Reddit public keyword search": "2026-12-31T00:19:51.208Z",
-    "Reddit comments": "2027-01-01T09:22:38.085Z",
-    "Reddit posts": "2027-01-01T09:22:38.085Z",
-    "Guest pass directory": "2027-01-01T09:22:38.085Z"
+    "Reddit comments": "2027-01-01T17:38:40.937Z",
+    "Reddit posts": "2027-01-01T17:38:40.937Z",
+    "Guest pass directory": "2027-01-01T17:38:40.937Z"
   },
   "searchCredits": {
     "day": "2027-01-01",
-    "spent": 1,
-    "freeRemaining": 1999,
+    "spent": 4,
+    "freeRemaining": 1996,
     "resetsAt": "2027-02-01T00:00:00.000Z",
     "dailyLimit": 64
   },
   "xSearch": {
-    "completedAt": "2027-01-01T08:52:38.085Z"
+    "completedAt": "2027-01-01T17:08:40.937Z"
   },
-  "lastScanAt": "2027-01-01T08:52:38.085Z",
+  "lastScanAt": "2027-01-01T17:08:40.937Z",
   "keywordSearchAt": {
-    "x": "2027-01-01T08:52:38.085Z",
-    "reddit": "2027-01-01T08:52:38.085Z"
+    "x": "2027-01-01T17:08:40.937Z",
+    "reddit": "2027-01-01T17:08:40.937Z"
   },
   "snapshotAt": "2026-12-24T17:00:38.000Z",
-  "messages": {
-    "1588175461039480943": {
-      "sentAt": "2026-12-31T12:42:12.179Z",
-      "passes": [
-        {
-          "hash": "185cf0584592d28fe8b9c4ddebfef7b4",
-          "code": "SxhMYZ65XA",
-          "url": "https://claude.ai/referral/SxhMYZ65XA",
-          "source": "https://x.com/banochkincom/status/2138614561582288949",
-          "published": "2026-12-31T12:33:39.000Z",
-          "claimed": false,
-          "struck": false
-        }
-      ]
-    }
-  }
+  "messages": {}
 }
