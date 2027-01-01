@@ -192,7 +192,7 @@
     "7e6939fdb2aa988ae1642b486a70bd0b247029b1660e92065261bf681cf630a7": "2026-12-31T04:32:30.708Z",
     "185cf0584592d28fe8b9c4ddebfef7b47500c61cd9c019ed454c2ddf446ff0af": "2026-12-31T12:42:16.918Z"
   },
-  "lastCheckDay": "2026-12-31",
+  "lastCheckDay": "2027-01-01",
   "sources": {
     "available": [
       "NodeLoc",
@@ -209,25 +209,25 @@
   },
   "sourceBackoff": {
     "Reddit public keyword search": "2026-12-31T00:19:51.208Z",
-    "Reddit comments": "2026-12-31T20:45:56.511Z",
-    "Reddit posts": "2026-12-31T20:45:56.511Z",
-    "Guest pass directory": "2026-12-31T20:45:56.511Z",
-    "X public keyword search": "2026-12-31T20:45:56.511Z"
+    "Reddit comments": "2027-01-01T01:58:37.741Z",
+    "Reddit posts": "2027-01-01T01:58:37.741Z",
+    "Guest pass directory": "2027-01-01T01:58:37.741Z",
+    "X public keyword search": "2027-01-01T01:58:37.741Z"
   },
   "searchCredits": {
-    "day": "2026-12-31",
-    "spent": 7,
-    "freeRemaining": 1960,
-    "resetsAt": "2027-01-01T00:00:00.000Z",
-    "dailyLimit": 1967
+    "day": "2027-01-01",
+    "spent": 0,
+    "freeRemaining": 2000,
+    "resetsAt": "2027-02-01T00:00:00.000Z",
+    "dailyLimit": 64
   },
   "xSearch": {
     "completedAt": "2026-12-31T12:41:54.648Z"
   },
-  "lastScanAt": "2026-12-31T20:15:56.511Z",
+  "lastScanAt": "2027-01-01T01:28:37.741Z",
   "keywordSearchAt": {
-    "x": "2026-12-31T20:15:56.511Z",
-    "reddit": "2026-12-31T20:15:56.511Z"
+    "x": "2027-01-01T01:28:37.741Z",
+    "reddit": "2027-01-01T01:28:37.741Z"
   },
   "snapshotAt": "2026-12-24T17:00:38.000Z",
   "messages": {
